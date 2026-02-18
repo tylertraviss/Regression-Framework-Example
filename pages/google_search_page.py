@@ -1,5 +1,6 @@
 """Page Object for Google search page."""
 
+import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
@@ -25,11 +26,13 @@ class GoogleSearchPage:
         self.driver = driver
         self.wait = WebDriverWait(driver, wait_timeout)
 
+    @allure.step("Open Google homepage")
     def open(self) -> "GoogleSearchPage":
         """Navigate to Google."""
         self.driver.get(self.URL)
         return self
 
+    @allure.step("Search for '{query}' (submit_with_enter={submit_with_enter})")
     def search(self, query: str, submit_with_enter: bool = True) -> "GoogleSearchPage":
         """Type query into search box and submit (Enter or button)."""
         search_box = self.wait.until(EC.presence_of_element_located(self.SEARCH_INPUT))
@@ -41,11 +44,13 @@ class GoogleSearchPage:
             self.wait.until(EC.element_to_be_clickable(self.SEARCH_BUTTON)).click()
         return self
 
+    @allure.step("Get search input value")
     def get_search_input_value(self) -> str:
         """Return current value in search box (e.g. for assertions)."""
         el = self.wait.until(EC.presence_of_element_located(self.SEARCH_INPUT))
         return el.get_attribute("value") or ""
 
+    @allure.step("Wait for search results page (timeout={timeout}s)")
     def wait_for_results_page(self, timeout: int = 15) -> "GoogleSearchPage":
         """Wait until we're on the search results page (URL contains 'search')."""
         WebDriverWait(self.driver, timeout).until(lambda d: "search" in d.current_url)
