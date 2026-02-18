@@ -8,7 +8,8 @@ Python Selenium regression tests for Google.com search, using pytest and the Pag
 TestingGoogle/
 ├── config/
 │   ├── __init__.py
-│   └── settings.py          # BASE_URL, timeouts
+│   ├── settings.py          # BASE_URL, timeouts, logging
+│   └── logging_config.py    # Logging setup
 ├── pages/
 │   ├── __init__.py
 │   └── google_search_page.py   # Page Object for Google search
@@ -46,3 +47,15 @@ pytest tests/ -v
 ```
 
 Headless Chrome is used by default. To run with a visible browser, remove or comment out the `--headless` option in `conftest.py`.
+
+## Logging
+
+Logging is configured at session start and writes to:
+
+- **Console** – same format as file (pytest may capture it; use `pytest -s` to see live).
+- **File** – `logs/test_run.log` (created automatically).
+
+Format: `timestamp | level | logger_name | message`. Loggers used: `conftest`, `pages.google_search_page`, `tests.test_google_search`.
+
+- **Level**: set `TEST_LOG_LEVEL` (e.g. `DEBUG`, `INFO`, `WARNING`). Default is `DEBUG`.
+- **Example**: `TEST_LOG_LEVEL=INFO pytest tests/ -v -s`
