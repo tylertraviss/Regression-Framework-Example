@@ -48,6 +48,33 @@ pytest tests/ -v
 
 Headless Chrome is used by default. To run with a visible browser, remove or comment out the `--headless` option in `conftest.py`.
 
+## Allure reporting
+
+Tests are instrumented for [Allure](https://allure.qameta.io/). To view reports you need the **Allure CLI** (separate from the Python package).
+
+**Install Allure CLI (required once)**
+
+- **macOS (Homebrew):** `brew install allure`
+- **Other:** See [Install Allure CLI](https://allure.qameta.io/docs/latest/#_installing_a_commandline)
+
+**1. Run tests and collect Allure results**
+
+```bash
+pytest tests/ -v --alluredir=allure-results
+```
+
+**2. View the report**
+
+- **Quick (opens in browser):**  
+  `allure serve allure-results`
+
+- **Or generate static HTML then open:**  
+  `allure generate allure-results -o allure-report --clean`  
+  Then run: `open allure-report/index.html` (macOS) or open the file in your browser.
+
+- **Helper script:** `./scripts/allure-report.sh` — generates the report and opens it (checks for Allure CLI).
+
+The report includes steps (from the page object), epic/feature/story, and a screenshot attachment when a test fails.
 ## Logging
 
 Logging is configured at session start and writes to:
