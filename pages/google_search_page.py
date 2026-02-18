@@ -1,5 +1,6 @@
 """Page Object for Google search page."""
 
+import allure
 import logging
 
 from selenium.webdriver.common.by import By
@@ -29,6 +30,7 @@ class GoogleSearchPage:
         self.driver = driver
         self.wait = WebDriverWait(driver, wait_timeout)
 
+    @allure.step("Open Google homepage")
     def open(self) -> "GoogleSearchPage":
         """Navigate to Google."""
         logger.info("Opening URL: %s", self.URL)
@@ -36,6 +38,7 @@ class GoogleSearchPage:
         logger.debug("Page loaded, current URL: %s", self.driver.current_url)
         return self
 
+    @allure.step("Search for '{query}' (submit_with_enter={submit_with_enter})")
     def search(self, query: str, submit_with_enter: bool = True) -> "GoogleSearchPage":
         """Type query into search box and submit (Enter or button)."""
         logger.info("Searching for query=%r, submit_with_enter=%s", query, submit_with_enter)
@@ -51,6 +54,7 @@ class GoogleSearchPage:
             logger.debug("Submitted search via button")
         return self
 
+    @allure.step("Get search input value")
     def get_search_input_value(self) -> str:
         """Return current value in search box (e.g. for assertions)."""
         logger.debug("Getting search input value")
@@ -59,6 +63,7 @@ class GoogleSearchPage:
         logger.debug("Search input value=%r", value)
         return value
 
+    @allure.step("Wait for search results page (timeout={timeout}s)")
     def wait_for_results_page(self, timeout: int = 15) -> "GoogleSearchPage":
         """Wait until we're on the search results page (URL contains 'search')."""
         logger.info("Waiting for results page (timeout=%ss)", timeout)

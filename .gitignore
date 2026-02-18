@@ -8,4 +8,6 @@ htmlcov/
 *.egg-info/
 dist/
 build/
+allure-results/
+allure-report/
 logs/
