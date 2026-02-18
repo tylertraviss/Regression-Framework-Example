@@ -8,7 +8,8 @@ Python Selenium regression tests for Google.com search, using pytest and the Pag
 TestingGoogle/
 ├── config/
 │   ├── __init__.py
-│   └── settings.py          # BASE_URL, timeouts
+│   ├── settings.py          # BASE_URL, timeouts, logging
+│   └── logging_config.py    # Logging setup
 ├── pages/
 │   ├── __init__.py
 │   └── google_search_page.py   # Page Object for Google search
@@ -74,3 +75,14 @@ pytest tests/ -v --alluredir=allure-results
 - **Helper script:** `./scripts/allure-report.sh` — generates the report and opens it (checks for Allure CLI).
 
 The report includes steps (from the page object), epic/feature/story, and a screenshot attachment when a test fails.
+## Logging
+
+Logging is configured at session start and writes to:
+
+- **Console** – same format as file (pytest may capture it; use `pytest -s` to see live).
+- **File** – `logs/test_run.log` (created automatically).
+
+Format: `timestamp | level | logger_name | message`. Loggers used: `conftest`, `pages.google_search_page`, `tests.test_google_search`.
+
+- **Level**: set `TEST_LOG_LEVEL` (e.g. `DEBUG`, `INFO`, `WARNING`). Default is `DEBUG`.
+- **Example**: `TEST_LOG_LEVEL=INFO pytest tests/ -v -s`
