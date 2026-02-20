@@ -175,3 +175,5 @@ class TestGoogleSearch:
         page.open().search(query, submit_with_enter=True)
         page.wait_for_results_page()
         assert "search" in driver.current_url
+
+
